@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121316">
+  <meta name="description" content="جلال محمد علي أحمد الحذيفي — صانع تجارب رقمية متكاملة في التصميم والبرمجة والتسويق.">
+  <title>جلال الحذيفي — صانع تجارب رقمية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #121316;
+      --ink-soft: #1b1c20;
+      --paper: #f8f7f4;
+      --paper-dim: #e9e6df;
+      --text: #f5f2ec;
+      --muted: #a6a4a0;
+      --dark-text: #20211f;
+      --dark-muted: #6b6d69;
+      --terra: #d97736;
+      --sage: #2a6f68;
+      --slate: #64748b;
+      --line: rgba(248, 247, 244, .13);
+      --dark-line: rgba(18, 19, 22, .13);
+      --radius: 22px;
+      --font: "Cairo", "Tajawal", sans-serif;
+      --font-alt: "Tajawal", "Cairo", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    ::selection { color: white; background: var(--sage); }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: clamp(76px, 10vw, 136px) 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--terra); font-size: .79rem; font-weight: 700;
+      letter-spacing: .03em;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: currentColor; }
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 30px; margin-bottom: 48px;
+    }
+    .section-heading h2 {
+      margin: 10px 0 0; max-width: 700px;
+      font-size: clamp(2rem, 4vw, 3.65rem); line-height: 1.28;
+      letter-spacing: -.045em; font-weight: 700;
+    }
+    .section-heading > p { max-width: 330px; margin: 0; color: var(--muted); font-size: .96rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 54px; padding: 0 24px; border: 1px solid transparent;
+      border-radius: 999px; font-size: .9rem; font-weight: 700;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: #fff; background: var(--terra); }
+    .button-primary:hover { background: #c5682f; }
+    .button-outline { border-color: var(--line); background: transparent; }
+    .button-outline:hover { border-color: rgba(248,247,244,.45); }
+    .button svg { width: 17px; height: 17px; }
+
+    /* شريط التنقل */
+    .site-header {
+      position: absolute; z-index: 20; inset: 0 0 auto;
+      height: 82px; border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav {
+      height: 100%; display: flex; justify-content: space-between;
+      align-items: center; gap: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: .95rem; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px;
+      border: 1px solid rgba(217,119,54,.55); border-radius: 50%;
+      color: var(--terra); font-family: var(--font-alt); font-size: 1.1rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { color: #c5c3bf; font-size: .82rem; transition: color .2s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-contact { min-height: 42px; padding-inline: 19px; font-size: .79rem; }
+
+    /* الواجهة الرئيسية */
+    .hero {
+      min-height: 740px; min-height: min(880px, 100svh);
+      position: relative; display: flex; align-items: center; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 38%, rgba(42,111,104,.14), transparent 38%),
+        radial-gradient(ellipse at 13% 83%, rgba(217,119,54,.08), transparent 32%),
+        var(--ink);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto 0 0; height: 180px;
+      background: linear-gradient(transparent, var(--ink)); pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: .14; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 84px 84px;
+      mask-image: linear-gradient(90deg, transparent, black 50%, transparent);
+    }
+    .hero-art {
+      position: absolute; inset: 0 34% 0 0; opacity: .92; pointer-events: none;
+    }
+    .hero-art canvas { width: 100%; height: 100%; display: block; }
+    .hero-content { position: relative; z-index: 2; padding: 140px 0 110px; max-width: 680px; }
+    .hero-kicker {
+      display: inline-flex; gap: 10px; align-items: center;
+      color: #c9c7c1; font-size: .85rem; margin-bottom: 19px;
+    }
+    .hero-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+    .hero h1 {
+      font-size: clamp(2.9rem, 7vw, 6.3rem); line-height: 1.16;
+      letter-spacing: -.065em; margin: 0; max-width: 720px; font-weight: 800;
+    }
+    .hero h1 em { color: var(--terra); font-style: normal; }
+    .hero-lead { color: #c4c2bd; font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 560px; margin: 25px 0 32px; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+    .hero-note { display: flex; align-items: center; gap: 10px; color: #aaa9a5; font-size: .78rem; margin-top: 45px; }
+    .hero-note i { width: 30px; height: 1px; background: var(--terra); }
+    .scroll-cue {
+      position: absolute; z-index: 2; bottom: 34px; left: max(24px, calc((100% - 1160px) / 2));
+      color: #aaa9a5; font-size: .72rem; display: flex; gap: 11px; align-items: center;
+    }
+    .scroll-cue span { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
+
+    /* الخدمات الإبداعية */
+    .craft { background: var(--paper); color: var(--dark-text); }
+    .craft .section-heading > p { color: var(--dark-muted); }
+    .craft .eyebrow { color: var(--sage); }
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .service-card {
+      min-height: 375px; position: relative; overflow: hidden; isolation: isolate;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(22px, 3vw, 34px); border: 1px solid var(--dark-line);
+      border-radius: var(--radius); background: #fdfcf9;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(32,33,31,.08); }
+    .service-card:nth-child(2) { background: #f1eee8; }
+    .service-card:nth-child(3) { background: #eeefeb; }
+    .service-card:nth-child(4) { background: #f0eee9; }
+    .service-copy { position: relative; z-index: 2; max-width: 360px; }
+    .service-number { color: var(--terra); font: 500 .78rem var(--font-alt); }
+    .service-card h3 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin: 12px 0 8px; line-height: 1.45; }
+    .service-card p { color: var(--dark-muted); margin: 0; font-size: .91rem; }
+    .service-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .service-tag { color: var(--dark-muted); font-size: .73rem; }
+    .service-arrow { width: 39px; height: 39px; border: 1px solid var(--dark-line); border-radius: 50%; display: grid; place-items: center; }
+    .service-arrow svg { width: 16px; height: 16px; }
+    .scene-wrap {
+      position: absolute; inset: 0 2% 5% 0; z-index: 1;
+      display: grid; place-items: center; opacity: .93; pointer-events: none;
+    }
+    .scene-wrap canvas { display: block; width: 100%; height: 100%; }
+    .scene-wrap::after {
+      content: ""; position: absolute; inset: 40% 0 0;
+      background: linear-gradient(transparent, rgba(253,252,249,.42)); pointer-events: none;
+    }
+    .service-card:nth-child(2) .scene-wrap::after { background: linear-gradient(transparent, rgba(241,238,232,.4)); }
+    .service-card:nth-child(3) .scene-wrap::after { background: linear-gradient(transparent, rgba(238,239,235,.4)); }
+    .service-card:nth-child(4) .scene-wrap::after { background: linear-gradient(transparent, rgba(240,238,233,.4)); }
+    .scene-hint {
+      position: absolute; z-index: 3; left: 22px; bottom: 76px;
+      padding: 6px 11px; border-radius: 99px; background: rgba(18,19,22,.72);
+      color: white; font-size: .68rem; pointer-events: none;
+    }
+    .interactive-card { cursor: pointer; }
+
+    /* الخبرات */
+    .expertise { background: var(--ink); }
+    .expertise .section-heading { align-items: end; }
+    .expertise .section-heading > p { color: var(--muted); }
+    .expertise .eyebrow { color: #c48a68; }
+    .expertise-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line); border-right: 1px solid var(--line);
+    }
+    .expertise-item {
+      min-height: 230px; padding: 26px 24px; border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line); position: relative;
+      transition: background .25s ease;
+    }
+    .expertise-item:hover { background: rgba(255,255,255,.035); }
+    .expertise-item small { color: var(--terra); font-size: .75rem; }
+    .expertise-item h3 { margin: 25px 0 10px; font-size: 1.17rem; line-height: 1.5; }
+    .expertise-item p { color: var(--muted); margin: 0; font-size: .82rem; }
+    .expertise-item::after {
+      content: ""; width: 28px; height: 1px; position: absolute;
+      bottom: 22px; left: 24px; background: var(--sage);
+    }
+
+    /* التواصل */
+    .contact { background: var(--paper); color: var(--dark-text); }
+    .contact .eyebrow { color: var(--sage); }
+    .contact .section-heading > p { color: var(--dark-muted); }
+    .contact-panel {
+      display: grid; grid-template-columns: .88fr 1.12fr; overflow: hidden;
+      border-radius: 28px; background: var(--ink); color: var(--text);
+      box-shadow: 0 22px 65px rgba(18,19,22,.13);
+    }
+    .contact-intro {
+      position: relative; overflow: hidden; padding: clamp(28px, 5vw, 56px);
+      background:
+        radial-gradient(ellipse at 15% 92%, rgba(217,119,54,.2), transparent 45%),
+        linear-gradient(145deg, #202226, #17181b);
+    }
+    .contact-intro::before {
+      content: ""; position: absolute; width: 270px; height: 270px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.08); left: -120px; bottom: -155px;
+      box-shadow: 0 0 0 25px rgba(255,255,255,.018), 0 0 0 55px rgba(255,255,255,.014);
+    }
+    .contact-intro .eyebrow { color: #d9a180; }
+    .contact-intro h3 { position: relative; margin: 19px 0 12px; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.35; }
+    .contact-intro > p { position: relative; max-width: 350px; color: #b6b5b1; font-size: .9rem; }
+    .direct-link {
+      position: relative; display: inline-flex; gap: 12px; align-items: center;
+      margin-top: 30px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.15);
+      border-radius: 13px; font-size: .84rem; transition: border-color .2s ease;
+    }
+    .direct-link:hover { border-color: rgba(255,255,255,.45); }
+    .wa-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sage); }
+    .wa-mark svg { width: 17px; height: 17px; }
+    .direct-link small { display: block; color: #aaa9a5; font-size: .68rem; }
+    .contact-form { padding: clamp(26px, 4vw, 48px); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { color: #d6d4cf; font-size: .79rem; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid rgba(255,255,255,.13); border-radius: 11px;
+      outline: none; color: #f6f3ee; background: #202125; padding: 13px 14px;
+      font-size: .82rem; transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: rgba(42,111,104,.9); box-shadow: 0 0 0 3px rgba(42,111,104,.15);
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #777875; }
+    .field select { appearance: none; cursor: pointer; }
+    .field select option { background: #202125; color: white; }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: ""; position: absolute; left: 15px; top: 50%; width: 7px; height: 7px;
+      border-left: 1px solid #aaa; border-bottom: 1px solid #aaa;
+      transform: translateY(-70%) rotate(-45deg); pointer-events: none;
+    }
+    .field textarea { min-height: 105px; resize: vertical; }
+    .preview {
+      border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+      padding: 14px 16px; background: rgba(255,255,255,.025);
+    }
+    .preview-label { color: #9f9e99; font-size: .7rem; margin-bottom: 7px; }
+    .preview-text { white-space: pre-wrap; color: #d8d6d1; font-size: .79rem; line-height: 1.9; min-height: 55px; }
+    .form-submit { width: 100%; margin-top: 17px; }
+    .form-note { color: #92938f; font-size: .68rem; text-align: center; margin: 11px 0 0; }
+
+    .site-footer { background: var(--paper); color: var(--dark-muted); padding: 0 0 28px; }
+    .footer-inner {
+      border-top: 1px solid var(--dark-line); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      font-size: .72rem;
+    }
+    .footer-inner strong { color: var(--dark-text); font-weight: 700; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--dark-text); }
+
+    [data-reveal] { opacity: 0; transform: translateY(24px); }
+    .no-js [data-reveal] { opacity: 1; transform: none; }
+
+    @media (max-width: 850px) {
+      .hero-art { inset-inline-start: -8%; inset-inline-end: 22%; opacity: .54; }
+      .hero-content { max-width: 600px; }
+      .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-intro { min-height: 300px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      .site-header { height: 70px; }
+      .nav-links { display: none; }
+      .brand { font-size: .84rem; }
+      .hero { min-height: 760px; min-height: min(820px, 100svh); }
+      .hero-art { inset: 8% -30% 0 0; opacity: .38; }
+      .hero-content { padding: 120px 0 100px; }
+      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.25rem); }
+      .hero-lead { font-size: .97rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 290px; }
+      .hero-actions .button { width: 100%; }
+      .scroll-cue { bottom: 22px; }
+      .section-heading { display: block; margin-bottom: 30px; }
+      .section-heading > p { margin-top: 15px; }
+      .service-grid { grid-template-columns: 1fr; gap: 13px; }
+      .service-card { min-height: 340px; }
+      .expertise-grid { grid-template-columns: 1fr 1fr; }
+      .expertise-item { min-height: 220px; padding: 20px 16px; }
+      .expertise-item h3 { font-size: 1.03rem; }
+      .expertise-item p { font-size: .77rem; }
+      .expertise-item::after { left: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
+      .contact-form { padding: 23px 18px; }
+      .contact-intro { padding: 30px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#الرئيسية" aria-label="العودة إلى الرئيسية">
+        <span class="brand-mark">ج</span>
+        <span>جلال الحذيفي</span>
+      </a>
+      <div class="nav-links">
+        <a href="#الخدمات">الخدمات</a>
+        <a href="#الخبرات">الخبرات</a>
+        <a href="#التواصل">التواصل</a>
+      </div>
+      <a class="button button-outline nav-contact" href="#التواصل">لنبدأ حواراً</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="الرئيسية">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true"><canvas id="hero-canvas"></canvas></div>
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="hero-kicker"><span></span> تصميم، تقنية، وتأثير</div>
+          <h1>جلال محمد علي<br><em>أحمد الحذيفي</em></h1>
+          <p class="hero-lead">صانع تجارب رقمية متكاملة — نجمع بين سحر الحركة، قوة البرمجة، وعمق التأثير النفسي والتسويقي.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#التواصل">
+              ابدأ مشروعك الآن
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-outline" href="#الخدمات">اكتشف مجالات العمل</a>
+          </div>
+          <div class="hero-note"><i></i> أفكار واضحة، وتنفيذ يصنع فرقاً</div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#الخدمات"><span>↓</span> تابع الرحلة</a>
+    </section>
+
+    <section class="section craft" id="الخدمات">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <span class="eyebrow">مساحات إبداعية</span>
+            <h2>من الفكرة الأولى<br>إلى تجربة تستحق أن تُرى.</h2>
+          </div>
+          <p>أمزج الحس البصري بالحلول التقنية لأصنع أعمالاً متماسكة، مدروسة، ومبنية حول احتياجك.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card" data-reveal>
+            <div class="scene-wrap"><canvas data-scene="motion" aria-hidden="true"></canvas></div>
+            <div class="service-copy">
+              <span class="service-number">٠١ / حركة وصورة</span>
+              <h3>تصميم الموشن جرافيك</h3>
+              <p>تحريك بصري احترافي يروي القصص، يوضح الأفكار، ويجذب الانتباه.</p>
+            </div>
+            <div class="service-foot"><span class="service-tag">قصة تُروى بالحركة</span><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="scene-wrap"><canvas data-scene="presentation" aria-hidden="true"></canvas></div>
+            <div class="service-copy">
+              <span class="service-number">٠٢ / فكرة وإقناع</span>
+              <h3>تصميم العروض التقديمية</h3>
+              <p>عروض بصرية مقنعة، مصممة لكسب الصفقات وإبهار الجمهور.</p>
+            </div>
+            <div class="service-foot"><span class="service-tag">رسالة واضحة وأثر أقوى</span><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </article>
+
+          <article class="service-card interactive-card" data-explode="keyboard" data-reveal tabindex="0" role="button" aria-label="استكشف نموذج لوحة المفاتيح ثلاثية الأبعاد">
+            <div class="scene-wrap"><canvas data-scene="keyboard" aria-hidden="true"></canvas></div>
+            <span class="scene-hint">اضغط لاستكشاف التفاصيل</span>
+            <div class="service-copy">
+              <span class="service-number">٠٣ / بناء رقمي</span>
+              <h3>بناء المواقع الإلكترونية من الصفر</h3>
+              <p>مواقع عصرية سريعة ومتجاوبة، مبنية بأحدث التقنيات واهتمام بالتفاصيل.</p>
+            </div>
+            <div class="service-foot"><span class="service-tag">من البنية إلى الواجهة</span><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </article>
+
+          <article class="service-card interactive-card" data-explode="phone" data-reveal tabindex="0" role="button" aria-label="استكشف نموذج التطبيق ثلاثي الأبعاد">
+            <div class="scene-wrap"><canvas data-scene="phone" aria-hidden="true"></canvas></div>
+            <span class="scene-hint">اضغط لاستكشاف التفاصيل</span>
+            <div class="service-copy">
+              <span class="service-number">٠٤ / تطبيقات متكاملة</span>
+              <h3>تطوير وبناء التطبيقات</h3>
+              <p>تصميم وهيكلة تطبيقات من الصفر، تركز على تجربة المستخدم وسهولة الاستخدام.</p>
+            </div>
+            <div class="service-foot"><span class="service-tag">تجربة تبدأ من المستخدم</span><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise" id="الخبرات">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <span class="eyebrow">معرفة تتجاوز التخصص</span>
+            <h2>رؤية أوسع، وقرارات إبداعية أعمق.</h2>
+          </div>
+          <p>تتكامل الكتابة والتعليم والتسويق وعلم النفس لتمنح كل مشروع بُعداً إنسانياً واستراتيجياً.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-item" data-reveal>
+            <small>٠١ — كلمة وأثر</small>
+            <h3>التأليف والكتابة الإبداعية</h3>
+            <p>صياغة المحتوى والكتب بأسلوب ملهم وعميق، يقرّب الفكرة من القارئ.</p>
+          </article>
+          <article class="expertise-item" data-reveal>
+            <small>٠٢ — تعليم وتمكين</small>
+            <h3>تدريس اللغة الإنجليزية</h3>
+            <p>خبرة تعليمية متقدمة في تبسيط اللغة الإنجليزية وإتقان مهاراتها.</p>
+          </article>
+          <article class="expertise-item" data-reveal>
+            <small>٠٣ — استراتيجية ونمو</small>
+            <h3>التسويق وعلم المبيعات</h3>
+            <p>بناء استراتيجيات بيعية وتسويقية تستند إلى فهم سلوك العميل وفن التعامل.</p>
+          </article>
+          <article class="expertise-item" data-reveal>
+            <small>٠٤ — فهم الإنسان</small>
+            <h3>علم النفس التطبيقي</h3>
+            <p>توظيف مبادئ علم النفس في التصميم، والإقناع، وبناء العلامات التجارية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="التواصل">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div>
+            <span class="eyebrow">خطوتك التالية</span>
+            <h2>بوابة التواصل المباشر</h2>
+          </div>
+          <p>أخبرني عمّا تعمل عليه، وسأساعدك على تحويل الفكرة إلى خطة واضحة.</p>
+        </div>
+
+        <div class="contact-panel" data-reveal>
+          <div class="contact-intro">
+            <span class="eyebrow">مساحة لبداية جديدة</span>
+            <h3>لديك فكرة؟<br>لنمنحها شكلها الصحيح.</h3>
+            <p>أرسل تفاصيل طلبك عبر النموذج، أو تواصل مباشرة على واتساب. يسعدني أن أسمع منك.</p>
+            <a class="direct-link" href="https://wa.me/967776308367" target="_blank" rel="noopener noreferrer" aria-label="التواصل المباشر عبر واتساب على الرقم 776308367">
+              <span class="wa-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.6 1 1.5 1.8 2.5 2.3.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.7-.1l1.5.7c.3.1.5.3.5.5 0 .3-.2 1-.7 1.4-.5.4-1.1.6-1.8.5-1-.1-2.3-.7-3.7-1.9-1.2-1.1-2-2.5-2.2-3.5-.2-1 .2-1.7.5-2.1Z" fill="white"/></svg>
+              </span>
+              <span><small>راسلني مباشرة</small>776308367</span>
+            </a>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="client-name">الاسم الكريم</label>
+                <input id="client-name" name="name" type="text" autocomplete="name" placeholder="كيف أناديك؟">
+              </div>
+              <div class="field">
+                <label for="service">الخدمة المطلوبة</label>
+                <div class="select-wrap">
+                  <select id="service" name="service">
+                    <option value="موشن جرافيك">موشن جرافيك</option>
+                    <option value="عروض تقديمية">عروض تقديمية</option>
+                    <option value="بناء موقع إلكتروني">بناء موقع إلكتروني</option>
+                    <option value="بناء تطبيق">بناء تطبيق</option>
+                    <option value="تأليف وكتابة">تأليف وكتابة</option>
+                    <option value="تدريس لغة إنجليزية">تدريس لغة إنجليزية</option>
+                    <option value="استشارات تسويق ومبيعات">استشارات تسويق ومبيعات</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field field-full">
+                <label for="project-details">وصف المشروع أو تفاصيل الطلب</label>
+                <textarea id="project-details" name="details" placeholder="اكتب نبذة عن فكرتك، أهدافك، أو ما تحتاج إليه..."></textarea>
+              </div>
+              <div class="field field-full">
+                <div class="preview" aria-live="polite">
+                  <div class="preview-label">معاينة الرسالة</div>
+                  <div class="preview-text" id="message-preview"></div>
+                </div>
+              </div>
+            </div>
+            <button class="button button-primary form-submit" type="submit">
+              إرسال الطلب عبر واتساب
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-note">ستُفتح واتساب برسالتك جاهزة للمراجعة والإرسال.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> <strong>جلال محمد علي أحمد الحذيفي</strong> — جميع الحقوق محفوظة.</span>
+      <div class="footer-links">
+        <a href="#الرئيسية">الرئيسية</a>
+        <a href="#الخدمات">الخدمات</a>
+        <a href="https://wa.me/967776308367" target="_blank" rel="noopener noreferrer">واتساب</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script>
+    document.documentElement.classList.remove("no-js");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const preview = document.getElementById("message-preview");
+      const nameInput = document.getElementById("client-name");
+      const serviceInput = document.getElementById("service");
+      const detailsInput = document.getElementById("project-details");
+
+      function buildMessage() {
+        const name = nameInput.value.trim() || "عميلنا الكريم";
+        const service = serviceInput.value;
+        const details = detailsInput.value.trim() || "أرغب في مناقشة تفاصيل المشروع.";
+        return `السلام عليكم أستاذ جلال،\nأنا ${name}، وأرغب في الاستفسار عن خدمة: ${service}.\n\nتفاصيل الطلب:\n${details}\n\nبانتظار تواصلك، وشكراً لك.`;
+      }
+      function updatePreview() { preview.textContent = buildMessage(); }
+      [nameInput, serviceInput, detailsInput].forEach((input) => input.addEventListener("input", updatePreview));
+      serviceInput.addEventListener("change", updatePreview);
+      updatePreview();
+
+      document.getElementById("contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const url = `https://wa.me/967776308367?text=${encodeURIComponent(buildMessage())}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        if (!reducedMotion) {
+          gsap.utils.toArray("[data-reveal]").forEach((element) => {
+            gsap.fromTo(element, { autoAlpha: 0, y: 25 }, {
+              autoAlpha: 1, y: 0, duration: .8, ease: "power2.out",
+              scrollTrigger: { trigger: element, start: "top 88%", once: true }
+            });
+          });
+          gsap.from(".hero-content > *", {
+            autoAlpha: 0, y: 22, duration: .8, stagger: .11, ease: "power2.out", delay: .12
+          });
+        } else {
+          gsap.set("[data-reveal]", { autoAlpha: 1, y: 0 });
+        }
+      } else {
+        document.querySelectorAll("[data-reveal]").forEach((element) => {
+          element.style.opacity = "1";
+          element.style.transform = "none";
+        });
+      }
+
+      if (!window.THREE) return;
+
+      const scenes = [];
+      const colors = {
+        dark: 0x121316, light: 0xf8f7f4, terra: 0xd97736,
+        sage: 0x2a6f68, slate: 0x64748b, cream: 0xe9e3d8
+      };
+
+      function material(color, roughness = .45, metalness = .12, transparent = false, opacity = 1) {
+        return new THREE.MeshStandardMaterial({ color, roughness, metalness, transparent, opacity });
+      }
+      function makeBox(parent, size, position, color, options = {}) {
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(size[0], size[1], size[2]),
+          material(color, options.roughness ?? .42, options.metalness ?? .12, options.transparent ?? false, options.opacity ?? 1)
+        );
+        mesh.position.set(position[0], position[1], position[2]);
+        if (options.radius) {
+          // تبقى الأشكال الإجرائية خفيفة من دون اعتماد على مكتبات إضافية.
+        }
+        parent.add(mesh);
+        return mesh;
+      }
+      function makeScene(canvas, type) {
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(type === "hero" ? 37 : 34, 1, .1, 100);
+        camera.position.set(type === "hero" ? 0 : 0, type === "keyboard" ? 3.2 : 1.8, type === "hero" ? 10 : 8.5);
+        camera.lookAt(0, 0, 0);
+        scene.add(new THREE.AmbientLight(0xffffff, 1.55));
+        const keyLight = new THREE.DirectionalLight(0xffead8, 2.1);
+        keyLight.position.set(-4, 6, 7);
+        scene.add(keyLight);
+        const fill = new THREE.PointLight(colors.sage, 11, 18);
+        fill.position.set(4, 1, -3);
+        scene.add(fill);
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const item = {
+          canvas, renderer, scene, camera, group, type, visible: type === "hero",
+          exploded: false, objects: [], pointerX: 0, pointerY: 0,
+          baseRotationX: 0, baseRotationY: 0, update: null
+        };
+        scenes.push(item);
+        return item;
+      }
+
+      function addExplodable(item, mesh, normal, exploded) {
+        item.objects.push({
+          mesh,
+          normal: new THREE.Vector3(normal[0], normal[1], normal[2]),
+          apart: new THREE.Vector3(exploded[0], exploded[1], exploded[2]),
+          normalRot: mesh.rotation.clone(),
+          apartRot: new THREE.Euler(mesh.rotation.x + .12, mesh.rotation.y + .16, mesh.rotation.z + .08)
+        });
+        return mesh;
+      }
+
+      function buildHero(item) {
+        item.camera.position.set(0, 0, 10);
+        item.camera.lookAt(0, 0, 0);
+        const core = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.25, 1),
+          new THREE.MeshPhysicalMaterial({
+            color: colors.sage, roughness: .19, metalness: .35,
+            transmission: .35, thickness: .8, transparent: true, opacity: .82
+          })
+        );
+        item.group.add(core);
+        const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.05, .012, 8, 140), material(0xd97736, .3, .65));
+        ringA.rotation.set(.85, .3, -.35);
+        item.group.add(ringA);
+        const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.5, .008, 8, 140), material(0xf8f7f4, .35, .4, true, .55));
+        ringB.rotation.set(1.3, -.55, .4);
+        item.group.add(ringB);
+        const small = new THREE.Mesh(new THREE.OctahedronGeometry(.44, 0), material(colors.terra, .25, .48));
+        small.position.set(1.55, .85, .2);
+        item.group.add(small);
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(.13, 24, 24), material(colors.cream, .22, .4));
+        bead.position.set(-1.85, -.75, .5);
+        item.group.add(bead);
+        item.update = (time) => {
+          item.group.rotation.y += (item.pointerX * .2 - item.group.rotation.y) * .035;
+          item.group.rotation.x += (-item.pointerY * .13 - item.group.rotation.x) * .035;
+          core.rotation.y = time * .16;
+          core.rotation.x = Math.sin(time * .22) * .12;
+          small.rotation.x = time * .24;
+          small.rotation.y = time * .35;
+          ringA.rotation.z = -.35 + Math.sin(time * .16) * .05;
+        };
+      }
+
+      function buildMotion(item) {
+        item.camera.position.set(0, .7, 8);
+        item.camera.lookAt(0, 0, 0);
+        const cardA = makeBox(item.group, [2.4, 1.5, .1], [-.45, .05, -.2], colors.sage, { roughness: .32 });
+        cardA.rotation.z = -.17;
+        const cardB = makeBox(item.group, [1.65, 1.12, .13], [.75, .46, .22], colors.terra, { roughness: .3 });
+        cardB.rotation.z = .12;
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(.52, 32, 24), material(colors.cream, .22, .25));
+        sphere.position.set(.66, -.05, .42);
+        item.group.add(sphere);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(.78, .025, 8, 60), material(colors.slate, .26, .5));
+        ring.position.set(.65, -.05, .45);
+        ring.rotation.set(.4, .7, .2);
+        item.group.add(ring);
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(.16, 20, 16), material(colors.terra, .3, .2));
+        bead.position.set(-1.5, .75, .6);
+        item.group.add(bead);
+        item.update = (time) => {
+          item.group.rotation.y += (item.pointerX * .18 - item.group.rotation.y) * .04;
+          item.group.rotation.x += (-item.pointerY * .12 - item.group.rotation.x) * .04;
+          sphere.position.y = -.05 + Math.sin(time * .8) * .09;
+          ring.rotation.z = .2 + time * .12;
+          bead.position.y = .75 + Math.sin(time * .7 + 1) * .16;
+          cardB.position.y = .46 + Math.sin(time * .55) * .06;
+        };
+      }
+
+      function buildPresentation(item) {
+        item.camera.position.set(0, 1.5, 9);
+        item.camera.lookAt(0, 0, 0);
+        const deck = new THREE.Group();
+        item.group.add(deck);
+        const colorsDeck = [colors.slate, colors.terra, colors.sage];
+        for (let i = 0; i < 4; i++) {
+          const card = makeBox(deck, [2.6 - i * .12, 1.65 - i * .08, .1], [i * .17 - .25, i * .12 - .1, -i * .16], colorsDeck[i % 3]);
+          card.rotation.z = -.12 + i * .035;
+          const line = makeBox(card, [1.1, .035, .02], [-.42, .32, .07], colors.cream, { roughness: .6 });
+          line.rotation.z = .02;
+          const bar = makeBox(card, [.58, .08, .025], [.25, -.31, .07], i % 2 ? colors.terra : colors.sage);
+          bar.rotation.z = -.1;
+        }
+        const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.8, .012, 6, 100), material(colors.terra, .3, .5, true, .8));
+        orbit.rotation.set(1, .35, -.25);
+        item.group.add(orbit);
+        item.update = (time) => {
+          item.group.rotation.y += (item.pointerX * .18 - item.group.rotation.y) * .04;
+          item.group.rotation.x += (-item.pointerY * .1 - item.group.rotation.x) * .04;
+          deck.position.y = Math.sin(time * .65) * .08;
+          deck.rotation.z = Math.sin(time * .3) * .025;
+          orbit.rotation.z = -.25 + time * .1;
+        };
+      }
+
+      function buildKeyboard(item) {
+        item.camera.position.set(0, 3.7, 8.8);
+        item.camera.lookAt(0, 0, 0);
+        const chassis = makeBox(item.group, [5.1, .28, 2.25], [0, -.15, 0], 0x303238, { roughness: .35, metalness: .38 });
+        addExplodable(item, chassis, [0, -.15, 0], [0, -.72, -.45]);
+        const rows = [
+          { count: 13, y: .18, width: .3, gap: .075 },
+          { count: 12, y: -.22, width: .31, gap: .08 },
+          { count: 11, y: -.62, width: .34, gap: .09 },
+          { count: 8, y: -1.02, width: .38, gap: .12 }
+        ];
+        rows.forEach((row, rowIndex) => {
+          const total = row.count * row.width + (row.count - 1) * row.gap;
+          for (let i = 0; i < row.count; i++) {
+            const x = -total / 2 + i * (row.width + row.gap) + row.width / 2;
+            const y = row.y;
+            const z = .08;
+            const key = makeBox(item.group, [row.width, .105, .31], [x, y, z], rowIndex === 0 && i === 0 ? colors.terra : (i % 7 === 0 ? 0xb9c2b9 : 0xe2dfd8), { roughness: .3, metalness: .08 });
+            const direction = new THREE.Vector3(x * .2, (rowIndex - 1) * .23 + .45, (i % 2 ? 1 : -1) * .72).normalize();
+            addExplodable(item, key, [x, y, z], [x + direction.x * 1.1, y + direction.y * 1.25, z + direction.z * 1.5]);
+          }
+        });
+        const space = makeBox(item.group, [1.45, .11, .31], [0, -1.02, .08], colors.sage, { roughness: .3 });
+        addExplodable(item, space, [0, -1.02, .08], [0, -.36, 1.6]);
+        item.update = (time) => {
+          item.group.rotation.y += (item.pointerX * .14 - item.group.rotation.y) * .035;
+          item.group.rotation.x += (-.12 - item.pointerY * .08 - item.group.rotation.x) * .035;
+          item.group.position.y = Math.sin(time * .55) * .07;
+          item.objects.forEach((part, index) => {
+            const target = item.exploded ? part.apart : part.normal;
+            part.mesh.position.lerp(target, .085);
+            const rot = item.exploded ? part.apartRot : part.normalRot;
+            part.mesh.rotation.x += (rot.x - part.mesh.rotation.x) * .08;
+            part.mesh.rotation.y += (rot.y - part.mesh.rotation.y) * .08;
+            part.mesh.rotation.z += (rot.z - part.mesh.rotation.z) * .08;
+          });
+        };
+      }
+
+      function buildPhone(item) {
+        item.camera.position.set(0, 1.5, 8.5);
+        item.camera.lookAt(0, 0, 0);
+        const frame = makeBox(item.group, [1.75, 3.15, .16], [0, 0, 0], 0x303238, { roughness: .28, metalness: .45 });
+        addExplodable(item, frame, [0, 0, 0], [0, -.32, -.85]);
+        const screen = makeBox(item.group, [1.54, 2.86, .055], [0, 0, .115], 0xdfe5df, { roughness: .2, metalness: .06 });
+        addExplodable(item, screen, [0, 0, .115], [0, .13, 1.25]);
+        const header = makeBox(item.group, [1.28, .34, .05], [0, .98, .18], colors.sage);
+        addExplodable(item, header, [0, .98, .18], [0, 1.8, 1.4]);
+        const heroCard = makeBox(item.group, [1.25, .74, .06], [0, .28, .2], colors.terra);
+        addExplodable(item, heroCard, [0, .28, .2], [0, .6, 1.75]);
+        const cardOne = makeBox(item.group, [1.24, .38, .055], [0, -.38, .2], 0xf7f4ed);
+        addExplodable(item, cardOne, [0, -.38, .2], [-.75, -.45, 1.45]);
+        const cardTwo = makeBox(item.group, [1.24, .38, .055], [0, -.86, .2], 0xb9c9c2);
+        addExplodable(item, cardTwo, [0, -.86, .2], [.72, -.88, 1.8]);
+        const nav = makeBox(item.group, [1.38, .19, .06], [0, -1.28, .2], 0x34363b);
+        addExplodable(item, nav, [0, -1.28, .2], [0, -1.85, 1.3]);
+        const cameraDot = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), material(colors.dark, .3, .3));
+        cameraDot.position.set(0, 1.42, .12);
+        item.group.add(cameraDot);
+        item.update = (time) => {
+          item.group.rotation.y += (item.pointerX * .16 - item.group.rotation.y) * .04;
+          item.group.rotation.x += (-.08 - item.pointerY * .08 - item.group.rotation.x) * .04;
+          item.group.position.y = Math.sin(time * .58) * .06;
+          item.objects.forEach((part) => {
+            const target = item.exploded ? part.apart : part.normal;
+            part.mesh.position.lerp(target, .08);
+            const rot = item.exploded ? part.apartRot : part.normalRot;
+            part.mesh.rotation.x += (rot.x - part.mesh.rotation.x) * .08;
+            part.mesh.rotation.y += (rot.y - part.mesh.rotation.y) * .08;
+            part.mesh.rotation.z += (rot.z - part.mesh.rotation.z) * .08;
+          });
+        };
+      }
+
+      function resize(item) {
+        const rect = item.canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        item.renderer.setSize(rect.width, rect.height, false);
+        item.camera.aspect = rect.width / rect.height;
+        item.camera.updateProjectionMatrix();
+      }
+
+      const heroItem = makeScene(document.getElementById("hero-canvas"), "hero");
+      buildHero(heroItem);
+      document.querySelectorAll("[data-scene]").forEach((canvas) => {
+        const type = canvas.dataset.scene;
+        const item = makeScene(canvas, type);
+        if (type === "motion") buildMotion(item);
+        if (type === "presentation") buildPresentation(item);
+        if (type === "keyboard") buildKeyboard(item);
+        if (type === "phone") buildPhone(item);
+
+        const card = canvas.closest("[data-explode]");
+        if (card) {
+          const toggle = () => { item.exploded = !item.exploded; };
+          card.addEventListener("click", toggle);
+          card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              toggle();
+            }
+          });
+          card.addEventListener("pointermove", (event) => {
+            const rect = card.getBoundingClientRect();
+            item.pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+            item.pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+          });
+          card.addEventListener("pointerleave", () => { item.pointerX = 0; item.pointerY = 0; });
+          if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+            ScrollTrigger.create({
+              trigger: card, start: "top 78%", end: "bottom 25%",
+              onEnter: () => { item.exploded = true; },
+              onEnterBack: () => { item.exploded = true; },
+              onLeave: () => { item.exploded = false; },
+              onLeaveBack: () => { item.exploded = false; }
+            });
+          }
+        } else {
+          canvas.addEventListener("pointermove", (event) => {
+            const rect = canvas.getBoundingClientRect();
+            item.pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+            item.pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+          });
+          canvas.addEventListener("pointerleave", () => { item.pointerX = 0; item.pointerY = 0; });
+        }
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const item = scenes.find((scene) => scene.canvas === entry.target);
+          if (item) item.visible = entry.isIntersecting || item.type === "hero";
+        });
+      }, { rootMargin: "100px" });
+      scenes.forEach((item) => {
+        observer.observe(item.canvas);
+        resize(item);
+      });
+      window.addEventListener("resize", () => scenes.forEach(resize), { passive: true });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const time = clock.getElapsedTime();
+        scenes.forEach((item) => {
+          if (!item.visible) return;
+          if (item.update) item.update(time);
+          item.renderer.render(item.scene, item.camera);
+        });
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>
